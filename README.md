@@ -26,7 +26,7 @@ clipbridge
 
 The same command is available as `python -m clipbridge.cli`.
 
-The server listens on port `5000` and accepts request bodies up to 1 MiB. It binds to `0.0.0.0`, so it can be reachable by other devices on the network. Set `CLIPBRIDGE_AUTH_TOKEN` to require a token; clients can send it as `Authorization: Bearer <token>` or `X-API-Key: <token>`. Run it only on a trusted network and use firewall rules as appropriate; this service does not provide transport encryption.
+The server listens on port `5000` and accepts request bodies up to 2 MiB. Larger requests receive HTTP `413`. It binds to `0.0.0.0`, so it can be reachable by other devices on the network. Set `CLIPBRIDGE_AUTH_TOKEN` to require a token; clients can send it as `Authorization: Bearer <token>` or `X-API-Key: <token>`. Run it only on a trusted network and use firewall rules as appropriate; this service does not provide transport encryption.
 
 ## Send text
 
@@ -58,7 +58,7 @@ ruff check .
 pytest
 ```
 
-GitHub Actions runs Ruff on pushes and pull requests.
+GitHub Actions runs Ruff and the test suite on pushes and pull requests. Tests run on Python 3.10 through 3.14.
 
 ## License
 
